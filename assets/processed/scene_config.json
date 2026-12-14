@@ -1,0 +1,394 @@
+{
+  "version": 1,
+  "title": "12 North Margin St — Live Relight",
+  "subtitle": "North End, Boston · Nano Banana 3 + WebGL2 + Blender 5.3",
+  "width": 1344,
+  "height": 756,
+  "reinhard_k": 0.97,
+  "assets": {
+    "base": "base.png",
+    "albedo": "albedo.png",
+    "all_off": "all_off.png",
+    "depth_16rg": "depth_16rg.png",
+    "depth_gray": "depth_gray.png",
+    "normals": "normals.png",
+    "masks": "masks.png"
+  },
+  "camera": {
+    "focal_length_mm": 35.0,
+    "sensor_width_mm": 36.0,
+    "fov_x_deg": 54.4322,
+    "fov_y_deg": 32.2688,
+    "height_m": 1.6,
+    "near_m": 1.5,
+    "far_m": 55.0,
+    "depth_gamma": 1.45,
+    "reinhard_k": 0.97,
+    "coordinate_system": "opengl_camera_space (+X right, +Y up, -Z forward; camera at origin)",
+    "depth_formula": "z_m = near_m + pow(1.0 - d_norm, depth_gamma) * (far_m - near_m)",
+    "depth_16rg_decode": "d_norm = (R * 256.0 + G) / 257.0"
+  },
+  "lights": [
+    {
+      "id": "front_garland",
+      "index": 0,
+      "name": "Front Feast Garland",
+      "type": "awning_chase",
+      "color_hex": "#ff9a7d",
+      "color_rgb": [
+        1.0,
+        0.60562,
+        0.49056
+      ],
+      "uv": [
+        0.23313,
+        0.18386
+      ],
+      "uv_span": [
+        0.0279,
+        0.45201
+      ],
+      "depth_m": 11.5,
+      "pos_3d": [
+        -3.1567,
+        2.1034,
+        -11.5
+      ],
+      "layer_file": "light_0.png",
+      "blur_file": "light_0_blur.png",
+      "linear_scale": 0.904751,
+      "default_k": 1.0
+    },
+    {
+      "id": "cobra_lamp",
+      "index": 1,
+      "name": "No Margin Streetlamp",
+      "type": "sodium",
+      "color_hex": "#ffbc71",
+      "color_rgb": [
+        1.0,
+        0.73804,
+        0.4431
+      ],
+      "uv": [
+        0.55936,
+        0.07803
+      ],
+      "uv_span": [
+        0.54204,
+        0.57626
+      ],
+      "depth_m": 19.0,
+      "pos_3d": [
+        1.1601,
+        4.6386,
+        -19.0
+      ],
+      "layer_file": "light_1.png",
+      "blur_file": "light_1_blur.png",
+      "linear_scale": 0.945647,
+      "default_k": 1.0
+    },
+    {
+      "id": "entryway_lanterns",
+      "index": 2,
+      "name": "12 N Margin Entryway",
+      "type": "incandescent",
+      "color_hex": "#ffb16b",
+      "color_rgb": [
+        1.0,
+        0.6937,
+        0.42132
+      ],
+      "uv": [
+        0.57578,
+        0.58168
+      ],
+      "uv_span": [
+        0.53311,
+        0.61719
+      ],
+      "depth_m": 27.4927,
+      "pos_3d": [
+        2.1429,
+        -1.2993,
+        -27.4927
+      ],
+      "layer_file": "light_2.png",
+      "blur_file": "light_2_blur.png",
+      "linear_scale": 0.989588,
+      "default_k": 1.0
+    },
+    {
+      "id": "copper_bay",
+      "index": 3,
+      "name": "Copper Bay Window",
+      "type": "incandescent",
+      "color_hex": "#ffe1cb",
+      "color_rgb": [
+        1.0,
+        0.88201,
+        0.79803
+      ],
+      "uv": [
+        0.8605,
+        0.26189
+      ],
+      "uv_span": [
+        0.82403,
+        0.93266
+      ],
+      "depth_m": 17.3085,
+      "pos_3d": [
+        6.418,
+        2.3845,
+        -17.3085
+      ],
+      "layer_file": "light_3.png",
+      "blur_file": "light_3_blur.png",
+      "linear_scale": 0.994728,
+      "default_k": 1.0
+    },
+    {
+      "id": "bronze_bay",
+      "index": 4,
+      "name": "Center Bronze Bay",
+      "type": "incandescent",
+      "color_hex": "#fff9f7",
+      "color_rgb": [
+        1.0,
+        0.97568,
+        0.96715
+      ],
+      "uv": [
+        0.50465,
+        0.38011
+      ],
+      "uv_span": [
+        0.46168,
+        0.51749
+      ],
+      "depth_m": 31.4719,
+      "pos_3d": [
+        0.1505,
+        2.183,
+        -31.4719
+      ],
+      "layer_file": "light_4.png",
+      "blur_file": "light_4_blur.png",
+      "linear_scale": 0.992146,
+      "default_k": 1.0
+    },
+    {
+      "id": "distant_garlands",
+      "index": 5,
+      "name": "Distant Feast Garlands",
+      "type": "neon",
+      "color_hex": "#fff8ac",
+      "color_rgb": [
+        1.0,
+        0.97212,
+        0.6756
+      ],
+      "uv": [
+        0.149,
+        0.49238
+      ],
+      "uv_span": [
+        0.07775,
+        0.23624
+      ],
+      "depth_m": 32.751,
+      "pos_3d": [
+        -11.8242,
+        0.1443,
+        -32.751
+      ],
+      "layer_file": "light_5.png",
+      "blur_file": "light_5_blur.png",
+      "linear_scale": 0.935621,
+      "default_k": 1.0
+    },
+    {
+      "id": "car_taillights",
+      "index": 6,
+      "name": "Car Tail Lights",
+      "type": "neon",
+      "color_hex": "#ff9786",
+      "color_rgb": [
+        1.0,
+        0.5927,
+        0.52401
+      ],
+      "uv": [
+        0.14834,
+        0.66926
+      ],
+      "uv_span": [
+        0.11942,
+        0.24089
+      ],
+      "depth_m": 32.751,
+      "pos_3d": [
+        -11.8462,
+        -3.2073,
+        -32.751
+      ],
+      "layer_file": "light_6.png",
+      "blur_file": "light_6_blur.png",
+      "linear_scale": 0.943425,
+      "default_k": 1.0
+    }
+  ],
+  "diagnostics": {
+    "depth_auto_inverted": false,
+    "residual_mean_before_wash": 0.03872,
+    "residual_mean_after_wash": 0.010742,
+    "alignment": {
+      "01_off_front_garland.png": {
+        "mode": "intensity_masked",
+        "converged": true,
+        "cc": 0.97425,
+        "dx_px": 0.0287,
+        "dy_px": 0.0639,
+        "scale_x": 0.99998,
+        "scale_y": 0.99991,
+        "rot_deg": -0.0016
+      },
+      "02_off_cobra_lamp.png": {
+        "mode": "intensity_masked",
+        "converged": true,
+        "cc": 0.95695,
+        "dx_px": -0.0152,
+        "dy_px": 0.1157,
+        "scale_x": 0.99999,
+        "scale_y": 0.99982,
+        "rot_deg": -0.0024
+      },
+      "03_off_entryway.png": {
+        "mode": "intensity_masked",
+        "converged": true,
+        "cc": 0.95599,
+        "dx_px": -0.0273,
+        "dy_px": 0.1285,
+        "scale_x": 1.00001,
+        "scale_y": 0.9998,
+        "rot_deg": -0.0031
+      },
+      "04_off_copper_bay.png": {
+        "mode": "intensity_masked",
+        "converged": true,
+        "cc": 0.996,
+        "dx_px": -0.008,
+        "dy_px": 0.0189,
+        "scale_x": 1.0,
+        "scale_y": 0.99997,
+        "rot_deg": -0.0002
+      },
+      "05_off_bronze_bay.png": {
+        "mode": "intensity_masked",
+        "converged": true,
+        "cc": 0.97855,
+        "dx_px": -0.0267,
+        "dy_px": 0.0502,
+        "scale_x": 1.0,
+        "scale_y": 0.99992,
+        "rot_deg": -0.001
+      },
+      "06_off_distant_garlands.png": {
+        "mode": "intensity_masked",
+        "converged": true,
+        "cc": 0.97404,
+        "dx_px": -0.0174,
+        "dy_px": 0.0956,
+        "scale_x": 1.0,
+        "scale_y": 0.99988,
+        "rot_deg": -0.0027
+      },
+      "07_off_car_taillights.png": {
+        "mode": "intensity_masked",
+        "converged": true,
+        "cc": 0.94895,
+        "dx_px": -0.0275,
+        "dy_px": 0.1391,
+        "scale_x": 1.00001,
+        "scale_y": 0.99978,
+        "rot_deg": -0.003
+      },
+      "08_all_off.png": {
+        "mode": "sobel_fallback",
+        "converged": true,
+        "cc": 0.67214,
+        "dx_px": 0.0286,
+        "dy_px": -0.3435,
+        "scale_x": 0.99991,
+        "scale_y": 1.00039,
+        "rot_deg": -0.0024
+      },
+      "09_albedo.png": {
+        "mode": "sobel",
+        "converged": true,
+        "cc": 0.87441,
+        "dx_px": -0.0483,
+        "dy_px": 0.0285,
+        "scale_x": 1.00002,
+        "scale_y": 1.0,
+        "rot_deg": 0.0081
+      },
+      "10_depth.png": {
+        "method": "blender_calibrated_exact",
+        "dx": 0.0,
+        "dy": 0.0,
+        "cc": 1.0
+      },
+      "11_normals.png": {
+        "method": "blender_calibrated_exact",
+        "dx": 0.0,
+        "dy": 0.0,
+        "cc": 1.0
+      }
+    },
+    "darkening_gain_rgb": {
+      "01_off_front_garland.png": [
+        0.9744,
+        0.9605,
+        0.9515
+      ],
+      "02_off_cobra_lamp.png": [
+        0.9682,
+        0.9536,
+        0.9381
+      ],
+      "03_off_entryway.png": [
+        0.962,
+        0.9504,
+        0.9399
+      ],
+      "04_off_copper_bay.png": [
+        0.9951,
+        0.9734,
+        0.9559
+      ],
+      "05_off_bronze_bay.png": [
+        0.9724,
+        0.9591,
+        0.9494
+      ],
+      "06_off_distant_garlands.png": [
+        0.9696,
+        0.9566,
+        0.9473
+      ],
+      "07_off_car_taillights.png": [
+        0.9601,
+        0.9478,
+        0.9387
+      ],
+      "08_all_off.png": [
+        1.0304,
+        1.0014,
+        0.9999
+      ]
+    }
+  }
+}

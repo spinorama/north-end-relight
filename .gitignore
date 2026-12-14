@@ -1,0 +1,17 @@
+# Python virtual environment & caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Blender backups & temp files
+*.blend1
+*.blend2
+*.blend@
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

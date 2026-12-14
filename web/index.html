@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Re-light — North End, Boston</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="stage" aria-label="North End, Boston interactive relighting stage">
+    <div id="viewport-frame">
+      <canvas id="relight-canvas" aria-label="Interactive WebGL2 relit scene of North End, Boston"></canvas>
+
+      <!-- Show UI Pill (visible when Re-light panel is hidden) -->
+      <button
+        id="btn-show-ui"
+        class="glass-pill show-ui-pill is-hidden"
+        type="button"
+        title="Show controls (H)"
+        aria-label="Show Re-light controls"
+      >
+        <span class="show-ui-dot" aria-hidden="true"></span>
+        <span>Show UI</span>
+      </button>
+
+      <!-- Translucent Dark-Glass Re-light Control Panel -->
+      <aside id="relight-panel" class="relight-panel" aria-label="Re-light controls">
+        <header class="panel-header">
+          <div class="panel-title-wrap">
+            <h1 class="panel-title">Re-light</h1>
+          </div>
+          <button
+            id="btn-hide-ui"
+            class="ghost-btn"
+            type="button"
+            title="Hide controls (H)"
+          >
+            Hide UI
+          </button>
+        </header>
+
+        <!-- Lights Section -->
+        <section class="panel-section" aria-labelledby="sec-lights-heading">
+          <div class="section-header">
+            <h2 id="sec-lights-heading" class="section-heading">Lights</h2>
+          </div>
+
+          <div id="lights-list" class="lights-list" role="group" aria-label="Individual scene lights">
+            <!-- Populated dynamically from scene_config.json -->
+          </div>
+
+          <div class="pill-row pill-row-3">
+            <button id="btn-all-off" class="pill-btn" type="button">All off</button>
+            <button id="btn-all-on" class="pill-btn" type="button">All on</button>
+            <button id="btn-reset" class="pill-btn" type="button">Reset</button>
+          </div>
+        </section>
+
+        <!-- Light Orb Section -->
+        <section class="panel-section" aria-labelledby="sec-orb-heading">
+          <div class="section-header">
+            <h2 id="sec-orb-heading" class="section-heading">Light orb</h2>
+          </div>
+
+          <div class="orb-controls">
+            <button
+              id="btn-orb-toggle"
+              class="pill-btn orb-toggle-btn"
+              type="button"
+              aria-pressed="false"
+              title="Toggle interactive light orb (O)"
+            >
+              <span id="orb-toggle-dot" class="orb-toggle-dot" aria-hidden="true"></span>
+              <span id="orb-toggle-label">Orb off</span>
+            </button>
+
+            <div class="orb-swatches" role="radiogroup" aria-label="Light orb color">
+              <button
+                class="orb-swatch"
+                type="button"
+                data-color="#ffffff"
+                style="--swatch-color: #ffffff"
+                title="White"
+                aria-label="White orb"
+                aria-checked="false"
+                role="radio"
+              ></button>
+              <button
+                class="orb-swatch is-selected"
+                type="button"
+                data-color="#ffb84d"
+                style="--swatch-color: #ffb84d"
+                title="Amber"
+                aria-label="Amber orb"
+                aria-checked="true"
+                role="radio"
+              ></button>
+              <button
+                class="orb-swatch"
+                type="button"
+                data-color="#ff4d5a"
+                style="--swatch-color: #ff4d5a"
+                title="Coral Red"
+                aria-label="Coral Red orb"
+                aria-checked="false"
+                role="radio"
+              ></button>
+              <button
+                class="orb-swatch"
+                type="button"
+                data-color="#4da6ff"
+                style="--swatch-color: #4da6ff"
+                title="Electric Blue"
+                aria-label="Electric Blue orb"
+                aria-checked="false"
+                role="radio"
+              ></button>
+              <button
+                class="orb-swatch"
+                type="button"
+                data-color="#e056fd"
+                style="--swatch-color: #e056fd"
+                title="Magenta"
+                aria-label="Magenta orb"
+                aria-checked="false"
+                role="radio"
+              ></button>
+            </div>
+          </div>
+
+          <div id="orb-hint" class="orb-hint is-collapsed" aria-hidden="true">
+            <span class="orb-hint-text">Click or drag on street to move orb ·</span>
+            <button
+              id="btn-orb-orbit"
+              class="mini-chip is-active"
+              type="button"
+              aria-pressed="true"
+            >
+              Auto-orbit
+            </button>
+          </div>
+        </section>
+
+        <!-- Weather Section -->
+        <section class="panel-section" aria-labelledby="sec-weather-heading">
+          <div class="section-header">
+            <h2 id="sec-weather-heading" class="section-heading">Weather</h2>
+          </div>
+
+          <div class="weather-rows">
+            <label class="slider-row" for="slider-rain">
+              <span class="slider-row-label">Rain</span>
+              <input
+                id="slider-rain"
+                class="glass-slider"
+                type="range"
+                min="0"
+                max="100"
+                step="1"
+                value="0"
+              />
+              <span id="val-rain" class="slider-row-val">0%</span>
+            </label>
+
+            <label class="slider-row" for="slider-fog">
+              <span class="slider-row-label">Fog</span>
+              <input
+                id="slider-fog"
+                class="glass-slider"
+                type="range"
+                min="0"
+                max="100"
+                step="1"
+                value="0"
+              />
+              <span id="val-fog" class="slider-row-val">0%</span>
+            </label>
+          </div>
+
+          <button
+            id="btn-lightning"
+            class="pill-btn lightning-btn"
+            type="button"
+            title="Trigger lightning flash (L)"
+          >
+            <svg class="lightning-icon" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+              <path d="M9.3 1.2L3.2 9h4.1l-.9 5.8L12.8 7H8.6l.7-5.8z" fill="currentColor" />
+            </svg>
+            <span>Lightning</span>
+          </button>
+        </section>
+
+        <!-- Camera Section -->
+        <section class="panel-section" aria-labelledby="sec-camera-heading">
+          <div class="section-header">
+            <h2 id="sec-camera-heading" class="section-heading">Camera</h2>
+          </div>
+
+          <div class="segmented-control" role="radiogroup" aria-label="Camera mode">
+            <button
+              class="seg-btn"
+              type="button"
+              data-camera="none"
+              role="radio"
+              aria-checked="false"
+            >
+              None
+            </button>
+            <button
+              class="seg-btn is-active"
+              type="button"
+              data-camera="photo"
+              role="radio"
+              aria-checked="true"
+            >
+              Photo
+            </button>
+            <button
+              class="seg-btn"
+              type="button"
+              data-camera="cctv"
+              role="radio"
+              aria-checked="false"
+            >
+              CCTV
+            </button>
+          </div>
+        </section>
+
+        <!-- Demo Timeline Footer -->
+        <footer class="panel-footer">
+          <div class="demo-row">
+            <button
+              id="btn-demo-toggle"
+              class="demo-btn"
+              type="button"
+              title="Play or stop 40-second showcase (Space)"
+            >
+              <span id="demo-btn-icon" class="demo-btn-icon" aria-hidden="true">▶</span>
+              <span id="demo-btn-label">Play 40s Demo</span>
+            </button>
+            <span id="demo-time" class="demo-time" aria-label="Demo timestamp">0:00 / 0:40</span>
+          </div>
+
+          <div id="demo-progress-track" class="demo-progress-track" aria-hidden="true">
+            <div id="demo-progress-fill" class="demo-progress-fill"></div>
+          </div>
+
+          <div class="panel-badge">North End, Boston · Nano Banana 3 + WebGL2 + Blender</div>
+        </footer>
+      </aside>
+
+      <!-- CCTV Security Feed HUD (visible only in CCTV camera mode) -->
+      <div id="cctv-hud" class="cctv-hud is-hidden" aria-hidden="true">
+        <div class="cctv-corner cctv-corner-tl"></div>
+        <div class="cctv-corner cctv-corner-tr"></div>
+        <div class="cctv-corner cctv-corner-bl"></div>
+        <div class="cctv-corner cctv-corner-br"></div>
+
+        <div class="cctv-top-right">
+          <div class="cctv-rec-line">
+            <span class="cctv-rec-dot" aria-hidden="true"></span>
+            <span class="cctv-rec-text">REC</span>
+            <span class="cctv-sep">·</span>
+            <span id="cctv-timestamp" class="cctv-timestamp">2026-12-11 00:00:00</span>
+          </div>
+          <div class="cctv-cam-id">CAM 01 · NORTH END</div>
+        </div>
+
+        <div class="cctv-bottom-left">
+          <span>640x360 · 15 FPS · 12 N MARGIN ST</span>
+        </div>
+      </div>
+
+      <!-- Cinematic Bottom-Center Subtitle Overlay (Demo Director) -->
+      <div
+        id="subtitle-overlay"
+        class="subtitle-overlay is-hidden"
+        role="status"
+        aria-live="polite"
+      >
+        <p id="subtitle-text" class="subtitle-text"></p>
+      </div>
+
+      <!-- Minimal Loading / Error Overlay -->
+      <div id="status-overlay" class="status-overlay" role="alert" aria-busy="true">
+        <div id="status-card" class="status-card">
+          <div id="status-spinner" class="status-spinner" aria-hidden="true"></div>
+          <div id="status-title" class="status-title">Loading North End scene…</div>
+          <div id="status-detail" class="status-detail">Initializing WebGL2 relighting passes</div>
+          <button id="btn-status-retry" class="pill-btn status-retry is-hidden" type="button">
+            Retry
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="./js/ui.js"></script>
+</body>
+</html>
